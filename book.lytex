@@ -16,7 +16,7 @@
 \maketitle
 For music teachers, choir directors, arrangers, composers, and anyone else who appreciates beautiful sheet music
 \begin{center}
-  \copyright 2019 Phil Crow\\
+  \copyright 2019-2026 Phil Crow\\
   Creative Commons Attribution-ShareAlike 4.0 International License\\
   Music engraving by LilyPond 2.18.2 — www.lilypond.org\\
 \end{center}
@@ -32,24 +32,25 @@ For music teachers, choir directors, arrangers, composers, and anyone else who a
 To install, go to lilypond.org/download and choose the version for your machine.
 Install as you would with any software. Linux users can also use apt or the like.
 
-Visit http://lilybin.com, if you don't want to or can't install lilypond.
+Visit https://lilypond.org/easier-editing.html, if you don't want to or can't install lilypond.
+I recently moved to hacklily.org since lilybin is offline (and taken over by scammers).
 
 \section{A Scale}
 
-The default input on lilybin.com is a good place to start. Output:
+Here is is a good place to start. Output:
 
 \lilypondfile[quote,noindent]{sources/lilybindefault.ly}
 
 Input:
 \lstinputlisting[numbers=left]{../sources/lilybindefault.ly}
 
-{\bf Note:} I have added line numbers to the input file. These are not part of the input, but are here so I can direct your
-attention to individual lines.
+{\bf Note:} I have added line numbers to the listing. These are not part of the input, but are here so I can direct your
+attention to individual lines. Editors, including hacklily.org, also show these line numbers outside the margin.
 
 Explanation:
 
 Line 1: a comment. Comments begin with \% and continue
-to the end of the line. This one simply points out that I borrowed from their website. All comments are optional.
+to the end of the line. This one is only an example. All comments are optional.
 I use them to remind myself of source material, the common words for a hymn tune, etc.
 
 Line 2: score is the fundamental unit of musical composition in lilypond. Commands in lilypond
@@ -245,11 +246,13 @@ without making a coherent song.
 
 Explanation:
 
-Line 3: a minor key
+Line 3: compressEmptyMeasures combines groups of rests into a single block rest (frequently seen on foundational brass parts)
 
-Line 4: 3/4 time
+Line 4: a minor key
 
-Line 5: new features:
+Line 5: 3/4 time use any fraction
+
+Line 6: new features:
 \begin{itemize}
     \item \verb+\p+ dynamic mark
     \item \verb+ees+ an e flat (with an accidental since e is not flat in d minor)
@@ -258,17 +261,15 @@ Line 5: new features:
     \item the line ends with a simple double bar to set off the time change
 \end{itemize}
 
-Line 6: cut time, uses slashed C, like 4/4 uses C
+Line 7: cut time, uses slashed C, like 4/4 uses C
 
-Line 7: new features:
+Line 8: new features:
 \begin{itemize}
     \item whole notes have duration 1
     \item \verb+\f+ another dynamic mark
 \end{itemize}
 
-Line 8: compressFullBarRests to avoid lots of empty measures.
-
-Line 9: big R for long rests, duration is beats in the measure, times (\verb+*+) number of measures, needs compressFullBarRests from line 8.
+Line 9: big R for long rests, duration is beats in the measure, times (\verb+*+) number of measures, needs compressEmptyMeasures from line 3.
 
 Line 10: slurs use parantheses, leave the first note on the outside.
 
@@ -301,8 +302,8 @@ Explanation:
 
 Line 2: new features:
 \begin{itemize}
-    \item for pickups use the partial command, say duration of mini-measure
-    \item use mark with default to get unadorned rehearsal letters (letter sequencing or numbering is automatic)
+    \item for pickups use the partial command, with the duration of the mini-measure
+    \item use mark with default to get unadorned rehearsal letters (letter sequencing is automatic)
     \item chords go inside \verb+<>+, place durations after that
     \item \verb+\mp+ is one kind of dynamic mark, similarly for \verb+\pp+
     \item \verb+\>+ begins a decrescendo wedge (ends on line 3 with \verb+\!+), use \verb+\<+ for crescendo wedge (ending is the same \verb+\!+)
@@ -344,5 +345,18 @@ solo, but the range seemed too high. So, I changed to c minor instead. That's wh
 %    Lisa's Hymnal
 %    Jonah Anthem
 %    Cello Hymnal? (This would need to be redone as a lytex book.)
+
+\section{Summary}
+
+I hope you have enjoyed seeing Lilypond. It's not for everyone, but for a software developer like myself it is
+an ideal tool for engraving sheet music. I love tools that turn rigid syntax into output.
+
+While we have seen a lot, from a choral SATB song with lyrics to a piano score, including dynamics,
+rehearsal marks, instructions and key changes. There is a lot more to lilypond.
+
+See the repo: https://github.com/philcrow/lilypond-workshop for more details relating to this presentation.
+That includes a templates directory with starting points to produce music like we have just seen.
+Eventually, you'll want something I haven't covered. Fear not.
+The web is full of lilypond, just search with that as the first word. Expect support from your AI tooling.
 
 \end{document}

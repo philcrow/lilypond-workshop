@@ -1,11 +1,11 @@
 \score{
     \relative c' {
+        \compressEmptyMeasures
         \key d \minor
         \time 3/4
         d4 \p ees a ~ a r2 \bar "||"
         \time 2/2
         g1 \f
-        \compressFullBarRests
         R1*24
         a2 ( bes )
 
@@ -18,4 +18,4 @@
     \layout{}
     \midi{}
 }
-\version "2.18.2"
+\version "2.24.3"

@@ -1,4 +1,4 @@
-% LilyBin
+% The simplest song.
 \score{
     {
         c'
